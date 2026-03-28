@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PriceRadar</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="6"/>
+          <circle cx="12" cy="12" r="2"/>
+          <line x1="12" y1="2" x2="12" y2="4"/>
+          <line x1="12" y1="20" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="4" y2="12"/>
+          <line x1="20" y1="12" x2="22" y2="12"/>
+        </svg>
+        <span>Price<span class="accent">Radar</span></span>
+      </div>
+    </header>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>AI analyzing product...</p>
+    </div>
+
+    <div id="no-product" class="no-product" style="display: none;">
+      <div class="icon">🔍</div>
+      <h3>No Product Detected</h3>
+      <p>Open any online store product page to see AI-powered price analysis. Works on any website!</p>
+    </div>
+
+    <div id="product-info" class="product-info" style="display: none;">
+      <div class="product-header">
+        <img id="product-image" src="" alt="Product" class="product-image">
+        <div class="product-details">
+          <h3 id="product-title"></h3>
+          <p id="product-brand" class="brand"></p>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="current-price">
+          <span class="label">Current Price</span>
+          <span id="current-price" class="price"></span>
+        </div>
+        <div class="original-price">
+          <span class="label">Was</span>
+          <span id="original-price" class="price strikethrough"></span>
+        </div>
+        <div id="discount-badge" class="discount-badge"></div>
+      </div>
+
+      <div id="verdict-card" class="verdict-card">
+        <div class="verdict-header">
+          <span id="verdict-label" class="verdict-label"></span>
+          <span id="confidence" class="confidence"></span>
+        </div>
+        <p id="verdict-explanation" class="verdict-explanation"></p>
+        <ul id="verdict-reasons" class="verdict-reasons"></ul>
+      </div>
+
+      <div class="price-history">
+        <h4>Price History (30 days)</h4>
+        <canvas id="price-chart" width="280" height="100"></canvas>
+        <div class="price-stats">
+          <div class="stat">
+            <span class="stat-label">Lowest</span>
+            <span id="lowest-price" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Average</span>
+            <span id="avg-price" class="stat-value"></span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Highest</span>
+            <span id="highest-price" class="stat-value"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="set-alert" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          Set Price Alert
+        </button>
+        <button id="view-full" class="btn btn-secondary">View Full Analysis</button>
+      </div>
+    </div>
+
+    <div id="alert-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <h3>Set Price Alert</h3>
+        <p>Notify me when price drops to:</p>
+        <div class="alert-input">
+          <span class="currency">$</span>
+          <input type="number" id="target-price" placeholder="Enter target price">
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-alert" class="btn btn-secondary">Cancel</button>
+          <button id="confirm-alert" class="btn btn-primary">Set Alert</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a href="https://priceradar.io" target="_blank">priceradar.io</a>
+      <span>•</span>
+      <span id="products-tracked">2.8M+ tracked</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

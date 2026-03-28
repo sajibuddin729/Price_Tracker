@@ -1,0 +1,213 @@
+/* PriceRadar Extension - Content Styles */
+/* Styles for elements injected into product pages */
+
+/* Main container styles */
+#priceradar-badge {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  cursor: pointer;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#priceradar-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5);
+}
+
+#priceradar-badge .icon {
+  width: 20px;
+  height: 20px;
+}
+
+#priceradar-badge .dismiss {
+  margin-left: 8px;
+  opacity: 0.7;
+  font-size: 16px;
+}
+
+#priceradar-badge .dismiss:hover {
+  opacity: 1;
+}
+
+/* Price overlay on product pages */
+#priceradar-overlay {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 280px;
+  background: #0a0f1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 999998;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+#priceradar-overlay .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+#priceradar-overlay .header .logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#priceradar-overlay .header .close {
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+#priceradar-overlay .header .close:hover {
+  opacity: 1;
+}
+
+#priceradar-overlay .content {
+  padding: 16px;
+}
+
+#priceradar-overlay .price-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#priceradar-overlay .current-price {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+#priceradar-overlay .original-price {
+  font-size: 14px;
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+#priceradar-overlay .discount {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#priceradar-overlay .verdict {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+#priceradar-overlay .verdict.buy {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+#priceradar-overlay .verdict.wait {
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+#priceradar-overlay .verdict.ok {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+#priceradar-overlay .verdict-label {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+#priceradar-overlay .verdict.buy .verdict-label {
+  color: #22c55e;
+}
+
+#priceradar-overlay .verdict.wait .verdict-label {
+  color: #facc15;
+}
+
+#priceradar-overlay .verdict.ok .verdict-label {
+  color: #3b82f6;
+}
+
+#priceradar-overlay .verdict-text {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+#priceradar-overlay .chart-container {
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+#priceradar-overlay .chart-container h4 {
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #94a3b8;
+}
+
+#priceradar-overlay .chart-container canvas {
+  width: 100%;
+  height: 60px;
+}
+
+#priceradar-overlay .actions {
+  display: flex;
+  gap: 8px;
+}
+
+#priceradar-overlay .btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#priceradar-overlay .btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+}
+
+#priceradar-overlay .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+#priceradar-overlay .btn-secondary {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#priceradar-overlay .btn-secondary:hover {
+  background: #334155;
+}
